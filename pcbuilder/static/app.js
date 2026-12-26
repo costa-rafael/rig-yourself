@@ -788,12 +788,16 @@ function renderSummary() {
   meter.parentElement.classList.toggle("over", diff < 0);
 
   const problems = issues.filter((i) => i.level === "error" || i.level === "warning").length;
+  const toConfirm = issues.filter((i) => i.level === "info").length;
   const cl = $("#sum-compat");
   cl.classList.remove("ok", "bad", "neutral");
   if (!items.length) { cl.textContent = "Sem peças"; cl.classList.add("neutral"); }
   else if (problems) { cl.textContent = `${problems} problema${problems === 1 ? "" : "s"}`; cl.classList.add("bad"); }
   else {
-    cl.textContent = missing.length ? `Compatível · faltam ${missing.length}` : "Tudo compatível";
+    const parts = [];
+    if (missing.length) parts.push(`faltam ${missing.length}`);
+    if (toConfirm) parts.push(`${toConfirm} por confirmar`);
+    cl.textContent = parts.length ? `Compatível · ${parts.join(" · ")}` : "Tudo compatível";
     cl.classList.add("ok");
   }
 
