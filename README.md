@@ -94,22 +94,6 @@ volta a correr o instalador.
 
 O ficheiro `.env` fica fora do git.
 
-## Testes
-
-macOS:
-
-```bash
-.venv/bin/pip install pytest
-.venv/bin/python -m pytest tests
-```
-
-Windows:
-
-```powershell
-.\.venv\Scripts\pip install pytest
-.\.venv\Scripts\python -m pytest tests
-```
-
 ## O que é uma "oportunidade"
 
 - O preço desceu 5% ou mais em relação ao mínimo dos últimos 30 dias, nessa loja ou anúncio.
