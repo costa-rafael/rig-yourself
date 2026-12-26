@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>PC Builder — Preços e Montagem</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='12' rx='3' fill='%231d1d1f'/%3E%3Crect x='6' y='6' width='4' height='4' rx='1' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#build" aria-label="PC Builder — início">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="brand-name">PC Builder</span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Secções">
+        <button class="tab" role="tab" data-tab="build">Montagem <span id="build-count" class="pill" hidden></span></button>
+        <button class="tab" role="tab" data-tab="deals">Oportunidades</button>
+        <button class="tab" role="tab" data-tab="search">Pesquisar</button>
+        <button class="tab" role="tab" data-tab="settings">Definições</button>
+      </nav>
+      <div class="run-info">
+        <span id="last-run" class="muted small">—</span>
+        <button id="refresh-btn" class="btn btn-ghost btn-sm" title="Atualizar preços agora">
+          <span class="spin-icon" aria-hidden="true"></span><span class="lbl">Atualizar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Montagem (início) -->
+    <section id="tab-build" class="panel" hidden>
+      <div class="summary card" id="summary">
+        <div class="summary-row">
+          <div class="budget-ctl">
+            <label for="budget-range" class="eyebrow">Orçamento</label>
+            <div class="budget-inputs">
+              <input id="budget-range" type="range" min="800" max="6000" step="50" aria-label="Orçamento (barra)">
+              <div class="budget-num">
+                <input id="budget-num" type="number" min="300" max="20000" step="50" inputmode="numeric" aria-label="Orçamento em euros">
+                <span class="muted">€</span>
+              </div>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="eyebrow">Total</span>
+            <span id="sum-total" class="stat-val">—</span>
+          </div>
+          <div class="stat">
+            <span class="eyebrow" id="sum-rest-lbl">Restante</span>
+            <span id="sum-rest" class="stat-val">—</span>
+          </div>
+          <div class="stat stat-compat">
+            <span class="eyebrow">Compatibilidade</span>
+            <a id="sum-compat" class="compat-line" href="#compat-box">—</a>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="sum-meter"></span></div>
+        <div class="summary-opts">
+          <label class="switch" title="Quando mudas o orçamento, as peças não fixadas são escolhidas automaticamente.">
+            <input id="opt-auto" type="checkbox"><span class="track" aria-hidden="true"></span> Montagem automática
+          </label>
+          <label class="switch" title="Permitir que a montagem automática escolha peças usadas (OLX, CustoJusto…).">
+            <input id="opt-used" type="checkbox"><span class="track" aria-hidden="true"></span> Incluir usados
+          </label>
+          <div id="opt-mode" class="segmented" role="group" aria-label="Critério da montagem automática">
+            <button type="button" data-mode="value" title="Escolhe as peças com melhor relação qualidade/preço">Qualidade/preço</button>
+            <button type="button" data-mode="max" title="Gasta o orçamento no máximo desempenho possível">Máximo desempenho</button>
+          </div>
+          <span class="spacer"></span>
+          <span id="ab-status" class="muted small" role="status" aria-live="polite"></span>
+          <button id="ab-run" class="btn btn-ghost btn-sm" type="button" title="Escolher agora as peças não fixadas para este orçamento">Montar agora</button>
+        </div>
+        <ul id="ab-notes" class="notes" hidden></ul>
+      </div>
+
+      <div class="build-layout">
+        <div class="build-main">
+          <div class="section-head">
+            <h2>Peças</h2>
+            <span class="muted small">As peças fixadas são mantidas pela montagem automática</span>
+          </div>
+          <div id="build-slots" class="slots card"></div>
+          <details class="manual" id="manual-box">
+            <summary>Adicionar peça manualmente</summary>
+            <form id="manual-form" class="manual-form" autocomplete="off">
+              <label>Categoria <select name="category" required></select></label>
+              <label class="grow">Título <input name="title" required placeholder="ex.: Noctua NH-D15 chromax"></label>
+              <label>Preço (€) <input name="price" type="number" min="0" step="0.01"></label>
+              <label class="grow">Link <input name="url" type="url" placeholder="https://…"></label>
+              <button class="btn btn-primary" type="submit">Adicionar</button>
+            </form>
+          </details>
+        </div>
+        <aside id="build-side" class="side"></aside>
+      </div>
+
+      <div class="section-head home-deals-head">
+        <h2>Melhores oportunidades hoje</h2>
+        <a href="#deals">Ver todas</a>
+      </div>
+      <div id="home-deals" class="cards"></div>
+    </section>
+
+    <!-- 2. Oportunidades -->
+    <section id="tab-deals" class="panel" hidden>
+      <div class="toolbar">
+        <h2 class="page-title">Oportunidades</h2>
+        <span class="spacer"></span>
+        <label class="select-wrap"><span class="sr-only">Categoria</span><select id="deal-cat"></select></label>
+        <div id="deal-cond" class="segmented" role="group" aria-label="Estado"></div>
+      </div>
+      <div id="deal-list" class="cards"></div>
+    </section>
+
+    <!-- 3. Pesquisar -->
+    <section id="tab-search" class="panel" hidden>
+      <form id="search-form" class="filters" autocomplete="off">
+        <label class="grow">Pesquisar <input name="q" type="search" placeholder="ex.: 9800X3D, 5080…"></label>
+        <label>Categoria <select name="category"></select></label>
+        <label>Estado
+          <select name="condition">
+            <option value="">Todos</option><option value="new">Novo</option><option value="used">Usado</option>
+          </select>
+        </label>
+        <label>Loja <select name="source"></select></label>
+        <label>Preço máx. <input name="max_price" type="number" min="0" step="10" placeholder="€"></label>
+        <label>Ordenar
+          <select name="sort"><option value="price">Preço</option><option value="recent">Mais recentes</option></select>
+        </label>
+        <label class="check"><input name="group" type="checkbox"> Agrupar por modelo</label>
+      </form>
+      <div id="search-results"></div>
+    </section>
+
+    <!-- 4. Definições -->
+    <section id="tab-settings" class="panel" hidden>
+      <div class="settings-grid">
+        <div class="card">
+          <h2>Recolha de preços</h2>
+          <p class="muted">A recolha corre automaticamente uma vez por dia. Também podes forçar agora.</p>
+          <button id="collect-btn" class="btn btn-primary">Atualizar preços agora</button>
+          <div id="collect-status" class="status-box"></div>
+        </div>
+        <div class="card">
+          <h2>Fontes</h2>
+          <ul id="source-list" class="source-list"></ul>
+        </div>
+        <div class="card span2">
+          <h2>Pesquisas diárias</h2>
+          <p class="muted">Cada pesquisa corre em todas as fontes. Os limites de preço filtram acessórios e anúncios sem interesse.</p>
+          <div class="table-wrap"><table id="searches-table" class="table"></table></div>
+          <div class="row-actions">
+            <button id="add-search" class="btn btn-ghost" type="button">Nova pesquisa</button>
+          </div>
+          <h3>Critérios de oportunidade</h3>
+          <div id="thresholds" class="thresholds"></div>
+          <div class="row-actions">
+            <button id="save-searches" class="btn btn-primary" type="button">Guardar definições</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

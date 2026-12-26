@@ -1,0 +1,212 @@
+{
+  "_comment": "Pesquisas feitas todos os dias em todos os sites. min/max_price filtram acessórios e PCs completos. 'must' = palavras obrigatórias no título; 'exclude' = palavras proibidas. Números da pesquisa (ex. 5080) são sempre obrigatórios.",
+  "searches": [
+    {
+      "category": "gpu",
+      "query": "RTX 5080",
+      "min_price": 900,
+      "max_price": 3000,
+      "exclude": [
+        "super"
+      ]
+    },
+    {
+      "category": "gpu",
+      "query": "RTX 5070 Ti",
+      "min_price": 650,
+      "max_price": 1700,
+      "must": [
+        "ti"
+      ]
+    },
+    {
+      "category": "gpu",
+      "query": "RTX 5090",
+      "min_price": 2000,
+      "max_price": 5500
+    },
+    {
+      "category": "gpu",
+      "query": "RX 9070 XT",
+      "min_price": 550,
+      "max_price": 1400
+    },
+    {
+      "category": "gpu",
+      "query": "RTX 4080 Super",
+      "min_price": 700,
+      "max_price": 1900
+    },
+    {
+      "category": "cpu",
+      "query": "Ryzen 7 9800X3D",
+      "min_price": 280,
+      "max_price": 700
+    },
+    {
+      "category": "cpu",
+      "query": "Ryzen 9 9950X3D",
+      "min_price": 450,
+      "max_price": 1100
+    },
+    {
+      "category": "cpu",
+      "query": "Ryzen 7 7800X3D",
+      "min_price": 200,
+      "max_price": 600
+    },
+    {
+      "category": "cpu",
+      "query": "Core Ultra 7 265K",
+      "min_price": 200,
+      "max_price": 600
+    },
+    {
+      "category": "motherboard",
+      "query": "X870 motherboard",
+      "min_price": 150,
+      "max_price": 900
+    },
+    {
+      "category": "motherboard",
+      "query": "B850 motherboard",
+      "min_price": 100,
+      "max_price": 500
+    },
+    {
+      "category": "motherboard",
+      "query": "Z890 motherboard",
+      "min_price": 150,
+      "max_price": 900
+    },
+    {
+      "category": "ram",
+      "query": "DDR5 32GB 6000 CL30",
+      "min_price": 120,
+      "max_price": 950
+    },
+    {
+      "category": "ram",
+      "query": "DDR5 64GB 6000",
+      "min_price": 250,
+      "max_price": 1800
+    },
+    {
+      "category": "storage",
+      "query": "SSD NVMe 2TB",
+      "min_price": 80,
+      "max_price": 700
+    },
+    {
+      "category": "storage",
+      "query": "SSD NVMe 4TB",
+      "min_price": 180,
+      "max_price": 1300
+    },
+    {
+      "category": "psu",
+      "query": "fonte 1000W 80 Plus Gold",
+      "min_price": 90,
+      "max_price": 450
+    },
+    {
+      "category": "psu",
+      "query": "fonte 850W 80 Plus Gold",
+      "min_price": 70,
+      "max_price": 350
+    },
+    {
+      "category": "case",
+      "query": "caixa ATX mid tower",
+      "min_price": 50,
+      "max_price": 350
+    },
+    {
+      "category": "cooler",
+      "query": "water cooler 360mm",
+      "min_price": 60,
+      "max_price": 350
+    },
+    {
+      "category": "cooler",
+      "query": "cooler CPU ar",
+      "min_price": 25,
+      "max_price": 180
+    },
+    {
+      "category": "gpu",
+      "query": "RTX 5070",
+      "min_price": 450,
+      "max_price": 900,
+      "exclude": [
+        "ti"
+      ]
+    },
+    {
+      "category": "gpu",
+      "query": "RTX 5060 Ti 16GB",
+      "min_price": 350,
+      "max_price": 700,
+      "must": [
+        "ti"
+      ]
+    },
+    {
+      "category": "gpu",
+      "query": "RX 9070",
+      "min_price": 450,
+      "max_price": 1000,
+      "exclude": [
+        "xt"
+      ]
+    },
+    {
+      "category": "gpu",
+      "query": "RX 9060 XT",
+      "min_price": 280,
+      "max_price": 600
+    },
+    {
+      "category": "cpu",
+      "query": "Ryzen 7 9700X",
+      "min_price": 220,
+      "max_price": 500
+    },
+    {
+      "category": "cpu",
+      "query": "Ryzen 5 9600X",
+      "min_price": 160,
+      "max_price": 400
+    },
+    {
+      "category": "cpu",
+      "query": "Ryzen 5 7600",
+      "min_price": 130,
+      "max_price": 350
+    },
+    {
+      "category": "ram",
+      "query": "DDR5 32GB 5600",
+      "min_price": 100,
+      "max_price": 900
+    },
+    {
+      "category": "ram",
+      "query": "DDR5 16GB 6000",
+      "min_price": 50,
+      "max_price": 500
+    },
+    {
+      "category": "storage",
+      "query": "SSD NVMe 1TB",
+      "min_price": 45,
+      "max_price": 350
+    }
+  ],
+  "deals": {
+    "price_drop_pct": 5,
+    "below_market_pct": 12,
+    "used_below_new_pct": 30,
+    "shop_discount_pct": 15
+  }
+}
