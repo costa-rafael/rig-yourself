@@ -1,18 +1,18 @@
 # PC Gamer: caçador de preços e montagem
 
-App local para macOS que pesquisa peças de PC gamer em lojas portuguesas e em sites de usados, mostra as
-oportunidades mais baratas e deixa guardar as peças numa **Montagem**, com verificação de compatibilidade e
-montagem automática por orçamento.
+App local, para macOS e Windows, que pesquisa peças de PC gamer em lojas portuguesas e em sites de usados,
+mostra as oportunidades mais baratas e deixa guardar as peças numa **Montagem**, com verificação de
+compatibilidade e montagem automática por orçamento.
 
 Lojas: PCDiga, Globaldata, PcComponentes, Worten, Chip7, OLX e CustoJusto.
 
 ## Requisitos
 
-- macOS
-- Python 3 (testado com Python 3.15)
+- macOS ou Windows 10/11
+- Python 3 (testado com Python 3.15). No Windows, instala a partir de python.org e marca **Add Python to PATH**.
 - Ligação à internet
 
-## Instalação
+## Instalação no macOS
 
 1. Clona o repositório e entra na pasta:
 
@@ -39,24 +39,51 @@ Lojas: PCDiga, Globaldata, PcComponentes, Worten, Chip7, OLX e CustoJusto.
    Abre http://localhost:8765 no browser. Na primeira vez, vai a **Definições → Atualizar preços agora**
    para fazer a primeira recolha. Demora alguns minutos.
 
+## Instalação no Windows
+
+1. Clona o repositório e entra na pasta (no PowerShell):
+
+   ```powershell
+   git clone <url-do-repo>
+   cd pc-gamer
+   ```
+
+2. Arranca a app. Na primeira vez cria o ambiente Python e instala as dependências:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\run.ps1
+   ```
+
+   Abre http://localhost:8765 no browser. Na primeira vez, vai a **Definições → Atualizar preços agora**
+   para fazer a primeira recolha.
+
 ## Recolha diária automática (09:00)
+
+**macOS** (agente do `launchd`):
 
 ```bash
 ./install_daily.sh
 ```
 
-Isto instala um agente do `launchd` que recolhe os preços todos os dias às 09:00. Se o Mac estiver
-desligado a essa hora, corre assim que acordar.
-
 - Mudar a hora: `PCB_HOUR=20 ./install_daily.sh`
 - Testar já: `launchctl kickstart gui/$(id -u)/pt.pcgamer.collector`
 - Remover: `./install_daily.sh --uninstall`
-- Log: `data/collector.log`
 
-Cada recolha envia uma notificação do macOS e, se configurado, um email.
+**Windows** (tarefa no Agendador de Tarefas):
 
-**Atenção:** o agente guarda o caminho da pasta onde o `install_daily.sh` foi corrido. Se mudares a pasta
-do projeto, volta a correr o `install_daily.sh`.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install_daily.ps1
+```
+
+- Mudar a hora: `$env:PCB_HOUR = "20"` antes de correr o comando acima
+- Testar já: `Start-ScheduledTask -TaskName "PC Gamer - recolha diaria"`
+- Remover: `powershell -ExecutionPolicy Bypass -File .\install_daily.ps1 -Uninstall`
+
+Nos dois sistemas, a recolha corre às 09:00 e, se o computador estiver desligado a essa hora, corre assim que
+ligar. O log fica em `data/collector.log`. Cada recolha envia uma notificação nativa e, se configurado, um email.
+
+**Atenção:** a tarefa guarda o caminho da pasta onde o instalador foi corrido. Se mudares a pasta do projeto,
+volta a correr o instalador.
 
 ## Email diário (opcional)
 
@@ -69,9 +96,18 @@ O ficheiro `.env` fica fora do git.
 
 ## Testes
 
+macOS:
+
 ```bash
 .venv/bin/pip install pytest
 .venv/bin/python -m pytest tests
+```
+
+Windows:
+
+```powershell
+.\.venv\Scripts\pip install pytest
+.\.venv\Scripts\python -m pytest tests
 ```
 
 ## O que é uma "oportunidade"
@@ -89,8 +125,9 @@ As pesquisas e os limites de preço estão em `searches.json`. Também os podes 
 - `pcbuilder/compat.py` e `specs_db.py`: leitura de especificações a partir dos títulos e regras de compatibilidade
 - `pcbuilder/autobuild.py`: montagem automática por orçamento (qualidade/preço ou máximo desempenho)
 - `pcbuilder/collector.py`: recolha e deteção de oportunidades
-- `pcbuilder/notify.py`: notificação do macOS e email
+- `pcbuilder/notify.py`: notificação nativa (macOS ou Windows) e email
 - `pcbuilder/app.py` e `static/`: interface web
+- `run.sh` / `install_daily.sh`: macOS. `run.ps1` / `install_daily.ps1`: Windows.
 - `data/pcbuilder.db`: histórico de preços e a tua montagem (SQLite, criada automaticamente, fora do git)
 
 ## Notas

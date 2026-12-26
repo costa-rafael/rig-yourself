@@ -1,4 +1,4 @@
-"""macOS notification + daily email digest.
+"""Notificação nativa (macOS ou Windows) + email diário.
 
 Email uses Gmail SMTP with an *App Password* (not your normal password).
 Put these in a .env file in the project root (never commit it):
@@ -16,6 +16,7 @@ import logging
 import os
 import smtplib
 import subprocess
+import sys
 from datetime import date
 from email.message import EmailMessage
 from pathlib import Path
@@ -29,18 +30,39 @@ ROOT = Path(__file__).resolve().parent.parent
 def _load_env() -> None:
     f = ROOT / ".env"
     if f.exists():
-        for line in f.read_text().splitlines():
+        for line in f.read_text(encoding="utf-8").splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 k, v = line.split("=", 1)
                 os.environ.setdefault(k.strip(), v.strip())
 
 
-def mac_notification(title: str, text: str) -> None:
-    # pass values as argv so nothing in a product title is interpreted by AppleScript
-    script = ('on run argv\n display notification (item 2 of argv) with title (item 1 of argv) '
-              'sound name "Glass"\nend run')
+# Windows: balloon tip via PowerShell. Title and text go in env vars, never into the script string.
+_WIN_TOAST = """
+Add-Type -AssemblyName System.Windows.Forms
+$n = New-Object System.Windows.Forms.NotifyIcon
+$n.Icon = [System.Drawing.SystemIcons]::Information
+$n.BalloonTipTitle = $env:PCB_NOTIF_TITLE
+$n.BalloonTipText = $env:PCB_NOTIF_TEXT
+$n.Visible = $true
+$n.ShowBalloonTip(10000)
+Start-Sleep -Seconds 6
+$n.Dispose()
+"""
+
+
+def desktop_notification(title: str, text: str) -> None:
+    """Notificação nativa: macOS (osascript) ou Windows (balão via PowerShell)."""
     try:
-        subprocess.run(["osascript", "-e", script, title, text], check=False, timeout=10)
+        if sys.platform == "darwin":
+            # pass values as argv so nothing in a product title is interpreted by AppleScript
+            script = ('on run argv\n display notification (item 2 of argv) with title (item 1 of argv) '
+                      'sound name "Glass"\nend run')
+            subprocess.run(["osascript", "-e", script, title, text], check=False, timeout=10)
+        elif sys.platform == "win32":
+            env = dict(os.environ, PCB_NOTIF_TITLE=title, PCB_NOTIF_TEXT=text)
+            subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", _WIN_TOAST],
+                           env=env, check=False, timeout=30,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except Exception as e:
         log.warning("notification failed: %s", e)
 
@@ -90,10 +112,10 @@ def send_email(subject: str, body_html: str) -> bool:
 
 def send_daily(deals: list[dict]) -> None:
     if not deals:
-        mac_notification("PC Gamer", "Sem oportunidades novas hoje.")
+        desktop_notification("PC Gamer", "Sem oportunidades novas hoje.")
         return
     top = deals[0]
-    mac_notification(
+    desktop_notification(
         f"PC Gamer: {len(deals)} oportunidades",
         f"Top: {top['title'][:60]} — {top['price']:.0f}€ ({top['source']})")
     send_email(f"{len(deals)} oportunidades PC gamer — {date.today():%d/%m}", render_email(deals))
