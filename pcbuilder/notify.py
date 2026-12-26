@@ -80,7 +80,7 @@ def render_email(deals: list[dict], limit: int = 25) -> str:
             f"<td><small>{'<br>'.join(html.escape(r) for r in d['reasons'])}</small></td></tr>")
     return (
         "<div style='font-family:-apple-system,Helvetica,Arial,sans-serif'>"
-        f"<h2>Oportunidades PC gamer — {date.today():%d/%m/%Y}</h2>"
+        f"<h2>Oportunidades Rig Yourself — {date.today():%d/%m/%Y}</h2>"
         f"<p>{len(deals)} oportunidades encontradas. Top {min(limit, len(deals))}:</p>"
         "<table cellpadding='6' style='border-collapse:collapse' border='1'>"
         "<tr><th>Peça</th><th>Anúncio</th><th>Preço</th><th>Porquê</th></tr>"
@@ -112,10 +112,10 @@ def send_email(subject: str, body_html: str) -> bool:
 
 def send_daily(deals: list[dict]) -> None:
     if not deals:
-        desktop_notification("PC Gamer", "Sem oportunidades novas hoje.")
+        desktop_notification("Rig Yourself", "Sem oportunidades novas hoje.")
         return
     top = deals[0]
     desktop_notification(
-        f"PC Gamer: {len(deals)} oportunidades",
+        f"Rig Yourself: {len(deals)} oportunidades",
         f"Top: {top['title'][:60]} — {top['price']:.0f}€ ({top['source']})")
-    send_email(f"{len(deals)} oportunidades PC gamer — {date.today():%d/%m}", render_email(deals))
+    send_email(f"{len(deals)} oportunidades Rig Yourself — {date.today():%d/%m}", render_email(deals))

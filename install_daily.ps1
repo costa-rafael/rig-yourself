@@ -7,7 +7,7 @@ param([switch]$Uninstall)
 $ErrorActionPreference = "Stop"
 
 $root = $PSScriptRoot
-$taskName = "PC Gamer - recolha diaria"
+$taskName = "Rig Yourself - recolha diaria"
 $hour = if ($env:PCB_HOUR) { [int]$env:PCB_HOUR } else { 9 }
 
 if ($Uninstall) {
@@ -30,7 +30,7 @@ $trigger = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.AddHours($hour
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 
 Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings `
-    -Description "Recolhe precos de PC gamer todos os dias." -Force | Out-Null
+    -Description "Recolhe precos de Rig Yourself todos os dias." -Force | Out-Null
 
 Write-Output "Instalado: recolha diaria as ${hour}:00. Log em $log"
 Write-Output "Testar ja: Start-ScheduledTask -TaskName '$taskName'"

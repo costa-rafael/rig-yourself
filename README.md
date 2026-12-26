@@ -1,4 +1,4 @@
-# PC Gamer: caçador de preços e montagem
+# Rig Yourself: caçador de preços e montagem
 
 App local, para macOS e Windows, que pesquisa peças de PC gamer em lojas portuguesas e em sites de usados,
 mostra as oportunidades mais baratas e deixa guardar as peças numa **Montagem**, com verificação de
@@ -18,7 +18,7 @@ Lojas: PCDiga, Globaldata, PcComponentes, Worten, Chip7, OLX e CustoJusto.
 
    ```bash
    git clone <url-do-repo>
-   cd pc-gamer
+   cd rig-yourself
    ```
 
 2. Cria o ambiente Python e instala as dependências:
@@ -45,7 +45,7 @@ Lojas: PCDiga, Globaldata, PcComponentes, Worten, Chip7, OLX e CustoJusto.
 
    ```powershell
    git clone <url-do-repo>
-   cd pc-gamer
+   cd rig-yourself
    ```
 
 2. Arranca a app. Na primeira vez cria o ambiente Python e instala as dependências:
@@ -66,7 +66,7 @@ Lojas: PCDiga, Globaldata, PcComponentes, Worten, Chip7, OLX e CustoJusto.
 ```
 
 - Mudar a hora: `PCB_HOUR=20 ./install_daily.sh`
-- Testar já: `launchctl kickstart gui/$(id -u)/pt.pcgamer.collector`
+- Testar já: `launchctl kickstart gui/$(id -u)/pt.rigyourself.collector`
 - Remover: `./install_daily.sh --uninstall`
 
 **Windows** (tarefa no Agendador de Tarefas):
@@ -76,7 +76,7 @@ powershell -ExecutionPolicy Bypass -File .\install_daily.ps1
 ```
 
 - Mudar a hora: `$env:PCB_HOUR = "20"` antes de correr o comando acima
-- Testar já: `Start-ScheduledTask -TaskName "PC Gamer - recolha diaria"`
+- Testar já: `Start-ScheduledTask -TaskName "Rig Yourself - recolha diaria"`
 - Remover: `powershell -ExecutionPolicy Bypass -File .\install_daily.ps1 -Uninstall`
 
 Nos dois sistemas, a recolha corre às 09:00 e, se o computador estiver desligado a essa hora, corre assim que

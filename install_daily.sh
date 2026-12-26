@@ -3,7 +3,7 @@
 # Corre todos os dias às 09:00 (e, se o Mac estiver desligado a essa hora, assim que acordar).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-LABEL="pt.pcgamer.collector"
+LABEL="pt.rigyourself.collector"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 HOUR="${PCB_HOUR:-9}"
 

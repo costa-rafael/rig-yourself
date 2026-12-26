@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "pcgamer",
+      "name": "rigyourself",
       "runtimeExecutable": ".venv/bin/python",
       "runtimeArgs": [
         "-m",
